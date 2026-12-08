@@ -44,12 +44,6 @@
     min-height: 100dvh;
     display: flex; flex-direction: column;
     background-color: var(--milk);
-    background-image:
-      radial-gradient(60% 38% at 0% 0%, rgba(255, 143, 163, .25), transparent 70%),
-      radial-gradient(50% 36% at 100% 6%, rgba(120, 190, 255, .28), transparent 70%),
-      radial-gradient(rgba(46, 36, 83, .075) 1.3px, transparent 1.8px);
-    background-size: auto, auto, 22px 22px;
-    background-repeat: no-repeat, no-repeat, repeat;
     color: var(--ink);
     font-family: var(--body);
     line-height: 1.6;
@@ -65,8 +59,7 @@
   }
   .lang {
     display: inline-flex; gap: 2px; padding: 4px;
-    background: #fff; border: 1.5px solid var(--line); border-radius: 999px;
-    box-shadow: 0 3px 0 rgba(46, 36, 83, .12);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
   }
   .lang button {
     font: inherit; font-size: 14px; font-weight: 500;
@@ -79,22 +72,25 @@
 
   /* ---------- buttons：厚厚的、按下去会陷进去 ---------- */
   .btn {
-    font: inherit; font-size: 18px; font-weight: 700; letter-spacing: .04em;
-    padding: 14px 40px; border: 0; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0;
+    padding: 14px 40px; border: 0; border-radius: 12px;
     background: var(--ink); color: #fff; cursor: pointer;
-    box-shadow: 0 5px 0 var(--ink-deep), 0 14px 22px rgba(46, 36, 83, .22);
-    transition: transform .12s, box-shadow .12s, opacity .2s;
+    box-shadow: 0 4px 0 var(--ink-deep);
+    transition: transform .12s cubic-bezier(.2, .8, .2, 1), box-shadow .12s cubic-bezier(.2, .8, .2, 1), background-color .15s, opacity .2s;
   }
-  .btn:hover  { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink-deep), 0 18px 26px rgba(46, 36, 83, .24); }
-  .btn:active { transform: translateY(4px);  box-shadow: 0 1px 0 var(--ink-deep), 0 4px 8px rgba(46, 36, 83, .2); }
-  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: 0 5px 0 var(--ink-deep); }
+  .btn:hover  { background: #3A2E63; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink-deep); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; box-shadow: 0 4px 0 var(--ink-deep); }
   .btn.ghost {
-    background: #fff; color: var(--ink); border: 1.5px solid var(--line);
-    font-size: 15px; font-weight: 500; letter-spacing: 0; padding: 8px 20px;
-    box-shadow: 0 3px 0 rgba(46, 36, 83, .14);
+    background: #fff; color: var(--ink); border: 1px solid var(--line);
+    font-size: 15px; font-weight: 500; padding: 8px 16px;
+    box-shadow: 0 2px 0 rgba(46, 36, 83, .10);
   }
-  .btn.ghost:hover  { box-shadow: 0 5px 0 rgba(46, 36, 83, .14); }
-  .btn.ghost:active { box-shadow: 0 0 0 rgba(46, 36, 83, .14); }
+  .btn.ghost:hover  { background: #F3F0F8; }
+  .btn.ghost:active { box-shadow: none; }
+  .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .btn .ic { width: 16px; height: 16px; }
     a.btn { display: inline-block; text-decoration: none; }
 
   /* ---------- pick screen ---------- */
@@ -117,18 +113,18 @@
   }
   .tk-wrap {
     position: relative;
-    filter: drop-shadow(0 12px 14px rgba(46, 36, 83, .18));
-    transition: transform .2s cubic-bezier(.3, 1.4, .5, 1);
+    filter: drop-shadow(0 1px 0 rgba(46, 36, 83, .12)) drop-shadow(0 6px 10px rgba(46, 36, 83, .08));
+    transition: transform .2s cubic-bezier(.2, .8, .2, 1);
   }
-  .tk-wrap:hover { transform: translateY(-4px); }
-  .tk-wrap.on { transform: translateY(-10px) rotate(-2deg); }
+  .tk-wrap:hover { transform: translateY(-2px); }
+  .tk-wrap.on { transform: translateY(-4px) rotate(-1deg); }
   .tk-wrap:has(.tk:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 8px; }
   .tk-wrap.on::after {
     content: attr(data-stamp);
     position: absolute; top: 14px; right: 16px;
     width: 48px; height: 48px; display: grid; place-items: center;
     border: 2px dashed var(--ink); border-radius: 50%;
-    color: var(--ink); font-size: 14px; font-weight: 700;
+    color: var(--ink); font-size: 13px; font-weight: 600;
     transform: rotate(12deg); pointer-events: none;
   }
   .tk {
@@ -136,7 +132,8 @@
     padding: 16px 22px 14px; text-align: left; cursor: pointer;
     display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     font: inherit; color: var(--ink);
-    background: linear-gradient(155deg, rgba(255, 255, 255, .45), transparent 55%), var(--paper);
+    background: #FFFDF9;
+    transition: background-color .2s;
     -webkit-mask:
       radial-gradient(circle 11px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
       radial-gradient(circle 11px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
@@ -145,14 +142,12 @@
       radial-gradient(circle 11px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
   }
   .tk:focus-visible { outline: none; }
-  .tk .emo {
-    width: 48px; height: 48px; display: grid; place-items: center;
-    border-radius: 50%; font-size: 27px; line-height: 1;
-    background: rgba(255, 255, 255, .72);
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .95);
-  }
+  .tk-wrap.on .tk { background: var(--paper); }
+  .tk .emo { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px rgba(46, 36, 83, .12); }
+  .tk-wrap.on .tk .emo { background: var(--ink); box-shadow: none; }
   .tk .nm { font-family: var(--display); font-size: 24px; line-height: 1.25; overflow-wrap: break-word; }
-  .tk .ct { font-size: 13px; opacity: .7; padding-top: 8px; border-top: 2px dashed rgba(46, 36, 83, .32); }
+  .tk .ct { font-size: 13px; color: var(--dim); padding-top: 8px; border-top: 1.5px dashed rgba(46, 36, 83, .24); font-variant-numeric: tabular-nums; }
+  .tk-wrap.on .tk .ct { color: var(--ink); border-top-color: rgba(46, 36, 83, .32); }
 
   .pick-bar { margin-top: 46px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   #pickStatus { color: var(--dim); font-size: 16px; }
@@ -179,8 +174,9 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
 .hub {
   position: absolute; left: 50%; top: 50%; z-index: 2; width: 54px; height: 54px; margin: -27px 0 0 -27px;
   display: grid; place-items: center; border-radius: 50%; background: #fff;
-  border: 4px solid var(--ink); font-size: 22px; line-height: 1;
+  border: 4px solid var(--ink); color: var(--ink);
 }
+.hub .ic { width: 24px; height: 24px; }
 .spin-res { list-style: none; margin: 26px 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spin-res li {
   min-height: 52px; display: grid; place-items: center; padding: 8px 10px;
@@ -188,8 +184,8 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
   color: rgba(46, 36, 83, .35); font-family: var(--display); font-size: 17px; line-height: 1.25; overflow-wrap: break-word;
 }
 .spin-res li.got { background: var(--paper); border: 2px solid transparent; color: var(--ink); }
-.spin-res li.got.new { animation: chip .45s cubic-bezier(.3, 1.4, .5, 1) both; }
-@keyframes chip { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.spin-res li.got.new { animation: chip .35s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes chip { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .spin-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
   /* ---------- 抢答器：房间码 + 加入的人 + 抢答顺序 + 计分 ---------- */
 .buzz {
@@ -201,9 +197,9 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
 .qr {
   flex: none; display: grid; place-items: center; width: 96px; height: 96px; padding: 7px;
   background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
-  cursor: pointer; transition: transform .15s;
+  cursor: pointer; transition: border-color .15s;
 }
-.qr:hover { transform: translateY(-2px) rotate(-2deg); }
+.qr:hover { border-color: rgba(46, 36, 83, .32); }
 .qr canvas, .qr svg { display: block; width: 100% !important; height: 100% !important; shape-rendering: crispEdges; }
 .buzz .code { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .buzz .code-t { font-size: 14px; color: var(--dim); }
@@ -233,7 +229,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
   .dot.err { background: var(--curtain); }
   .console-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
   .console-actions .btn { padding: 10px 22px; font-size: 15px; }
-  .console-sec-t { font-size: 14px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+  .console-sec-t { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 8px; }
   .buzz-order { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
   .buzz-order li {
     display: flex; align-items: center; gap: 12px; padding: 10px 14px;
@@ -241,9 +237,10 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
   }
   .buzz-order .rk {
     flex: none; width: 28px; height: 28px; display: grid; place-items: center;
-    border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px;
+    border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums;
   }
-  .buzz-order li:first-child .rk { background: #FFB020; }
+  .buzz-order li:first-child .rk { background: var(--curtain); }
+  .buzz-order li:first-child .nm { font-weight: 600; }
   .buzz-order .nm { flex: 1; font-weight: 500; }
   .buzz-order .tm { color: var(--dim); font-size: 12px; font-variant-numeric: tabular-nums; }
   .empty-hint { color: var(--dim); font-size: 14px; padding: 10px 2px 20px; }
@@ -253,10 +250,12 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
     background: var(--milk); border-radius: 12px;
   }
   .board .nm { flex: 1; font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
-  .board .sc { font-family: var(--display); font-size: 20px; min-width: 2.4em; text-align: center; }
-  .board .mini { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font: inherit; font-size: 17px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .board .sc { font-family: var(--display); font-size: 22px; min-width: 2em; text-align: center; font-variant-numeric: tabular-nums; }
+  .board .mini { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 18px; font-weight: 500; line-height: 1; color: var(--ink); cursor: pointer; transition: background-color .15s; }
+  .board .mini:hover { background: #F3F0F8; }
   .board .mini:active { transform: translateY(1px); }
-  .board .rm { width: 30px; height: 30px; border-radius: 50%; border: 0; background: transparent; color: var(--dim); font-size: 15px; cursor: pointer; }
+  .board .rm { width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--dim); font-size: 13px; cursor: pointer; opacity: .5; transition: opacity .15s, color .15s; }
+  .board li:hover .rm, .board .rm:focus-visible { opacity: 1; }
   .board .rm:hover { color: var(--curtain); }
   .setup-note {
     margin: 0 0 20px; padding: 14px 16px; border-radius: 14px;
@@ -332,7 +331,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
     position: relative;
     width: 100%; transform: rotate(-1deg); transform-origin: 50% 0;
     filter: drop-shadow(0 20px 28px rgba(0, 0, 0, .4));
-    animation: print .55s cubic-bezier(.2, .9, .3, 1.15) both;
+    animation: print .5s cubic-bezier(.2, .8, .2, 1) both;
   }
   @keyframes print {
     from { transform: translateY(-40px) rotate(-5deg) scale(.95); opacity: 0; }
@@ -341,7 +340,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
   .ticket {
     --stub: 136px; --r: 13px;
     display: grid; grid-template-columns: 1fr var(--stub);
-    background: linear-gradient(155deg, rgba(255, 255, 255, .5), transparent 55%), var(--paper);
+    background: var(--paper);
     color: var(--ink);
     -webkit-mask:
       radial-gradient(circle var(--r) at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
@@ -397,11 +396,10 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
   .foot { flex-shrink: 0; padding: 4px 20px 32px; text-align: center; color: var(--dim); font-size: 14px; }
   .foot .pill {
     display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; padding: 8px 20px;
-    border: 1.5px dashed rgba(46, 36, 83, .28); border-radius: 999px;
-    background: rgba(255, 255, 255, .7);
+    border: 0; background: transparent;
   }
-  .foot b { color: var(--ink); font-weight: 700; }
-  .foot a { color: var(--ink); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .foot b { color: var(--ink); font-weight: 600; }
+  .foot a { color: var(--ink); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 
   @media (max-width: 600px) {
     .theater { --ar: 1.3333; }            /* 手机上用 4:3，银幕更大 */
@@ -411,8 +409,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
     .screen { padding-top: 18px; }
     .tickets { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
     .tk { min-height: 140px; padding: 14px 16px 12px; }
-    .tk .emo { width: 42px; height: 42px; font-size: 23px; }
-    .tk .nm, html[lang="it"] .tk .nm { font-size: 19px; }
+      .tk .nm, html[lang="it"] .tk .nm { font-size: 19px; }
     .ticket { --stub: 100px; }
     .ticket-main { padding: 22px 14px 22px 22px; }
     .ticket-stub strong { font-size: 30px; }
@@ -432,7 +429,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
 <body>
 <div class="split-layout">
 <main class="host-pane">
-<header class="pane-heading"><span class="pane-number">01</span><div><h2 data-i18n="hostPane"></h2><p data-i18n="hostHint"></p></div></header>
+<header class="pane-heading"><div><h2 data-i18n="hostPane"></h2><p data-i18n="hostHint"></p></div></header>
 
 <!-- 语言切换：所有页面都在右上角 -->
 <div class="langbar">
@@ -451,7 +448,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
   <ul class="tickets" id="themeGrid"></ul>
   <div class="pick-bar">
     <button class="btn" id="startBtn" data-i18n="start" disabled></button>
-    <button class="btn ghost" id="spinBtn" type="button" data-i18n="spinBtn"></button>
+    <button class="btn ghost" id="spinBtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M2 6h1.4c1.3 0 2.5.6 3.3 1.7l.4.6"/><path d="M22 18h-6.1c-1.3 0-2.5-.6-3.3-1.7l-.4-.6"/></svg><span data-i18n="spinBtn"></span></button>
         <span id="pickStatus" aria-live="polite"></span>
     <div class="buzz" id="buzzPanel">
   <button class="qr" id="qrOpen" type="button" aria-label=""></button>
@@ -527,7 +524,7 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
     <div class="wheel-wrap">
       <i class="ptr" aria-hidden="true"></i>
       <svg id="wheel" class="wheel" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-      <span class="hub" aria-hidden="true">🎬</span>
+      <span class="hub" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
     </div>
     <ul class="spin-res" id="spinRes" aria-live="polite"></ul>
     <div class="spin-actions">
@@ -544,38 +541,57 @@ html[lang="it"] .spin-card h2 { font-weight: 600; font-size: 25px; }
 
 </main>
 <aside class="player-pane" aria-labelledby="controlPaneTitle">
-<header class="pane-heading"><span class="pane-number">02</span><div><h2 id="controlPaneTitle" tabindex="-1" data-i18n="controlPane"></h2><p data-i18n="controlHint"></p></div><a id="playerExternal" href="buzz.html" target="_blank" rel="noopener" data-i18n="openPlayer"></a></header>
+<header class="pane-heading"><div><h2 id="controlPaneTitle" tabindex="-1" data-i18n="controlPane"></h2><p data-i18n="controlHint"></p></div><a id="playerExternal" href="buzz.html" target="_blank" rel="noopener" data-i18n="openPlayer"></a></header>
 <!-- 抢答控制台 -->
 <section class="inline-console" id="buzzConsole" aria-labelledby="controlPaneTitle">
   <div class="console-card">
     <div class="console-status" id="consoleStatus"><span class="dot" id="consoleDot"></span><span id="consoleStatusText"></span></div>
     <div id="setupNote" class="setup-note" hidden></div>
 
+    <div class="console-block">
+      <div class="console-sec-row">
+        <p class="console-sec-t" data-i18n="buzzOrderTitle"></p>
+        <span class="lock-state" id="lockState"></span>
+      </div>
+      <ol class="buzz-order" id="buzzOrderList"></ol>
+      <p class="empty-hint" id="buzzOrderEmpty" data-i18n="buzzOrderEmpty"></p>
+    </div>
+
+    <div class="console-block">
+      <p class="console-sec-t" data-i18n="boardTitle"></p>
+      <ol class="board" id="boardList"></ol>
+      <p class="empty-hint" id="boardEmpty" data-i18n="boardEmpty"></p>
+    </div>
+
+    <div class="console-actions">
+      <button class="btn" id="newRoundBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9V3z"/></svg><span data-i18n="newRound"></span></button>
+      <button class="btn ghost" id="lockBtn"><svg class="ic" id="lockIc" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="lockTxt"></span></button>
+    </div>
+
+    <!-- 入场券：房间码 + 二维码（点击放大） -->
     <div class="console-room">
       <button class="qr" id="qrOpen2" type="button" aria-label=""></button>
       <div class="rc">
         <div class="rc-label" data-i18n="roomLabel"></div>
         <div class="rc-code" id="consoleCode">----</div>
+        <div class="rc-hint" data-i18n="qrTapHint"></div>
         <div class="rc-url" id="consoleUrl"></div>
       </div>
     </div>
-
-    <div class="console-actions">
-      <button class="btn" id="newRoundBtn" data-i18n="newRound"></button>
-      <button class="btn ghost" id="lockBtn"></button>
-      <button class="btn ghost" id="newRoomBtn" data-i18n="newRoom"></button>
-    </div>
-
-    <p class="console-sec-t" data-i18n="buzzOrderTitle"></p>
-    <ol class="buzz-order" id="buzzOrderList"></ol>
-    <p class="empty-hint" id="buzzOrderEmpty" data-i18n="buzzOrderEmpty"></p>
-
-    <p class="console-sec-t" data-i18n="boardTitle"></p>
-    <ol class="board" id="boardList"></ol>
-    <p class="empty-hint" id="boardEmpty" data-i18n="boardEmpty"></p>
+    <button class="btn ghost new-room" id="newRoomBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span data-i18n="newRoom"></span></button>
   </div>
 </section>
 </aside>
+</div>
+<!-- 二维码放大：投影时让大家扫码 -->
+<div class="reveal qr-zoom" id="qrZoom" role="dialog" aria-modal="true" aria-labelledby="qrZoomCode" hidden>
+  <div class="qr-zoom-card">
+    <button class="spin-x" id="qrZoomClose" type="button">✕</button>
+    <p class="qr-zoom-t" data-i18n="qrZoomHint"></p>
+    <div class="qr-zoom-code" id="qrZoomCode">----</div>
+    <div class="qr-big" id="qrZoomQr"></div>
+    <p class="qr-zoom-url" id="qrZoomUrl"></p>
+  </div>
 </div>
 <!-- Firebase（用来让手机和这个页面实时同步抢答/分数，见文件顶部 FIREBASE_CONFIG 说明） -->
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
@@ -631,23 +647,23 @@ const I18N = {
     start:    '开始放映',
     hostPane: '电影主场', hostHint: '选择主题 · 展示剧照 · 揭晓答案',
     controlPane: '主持人控制台', controlHint: '扫码加入 · 抢答顺序 · 玩家积分', openPlayer: '玩家入口 ↗',
-    buzz:     '🔔 抢答器房间码',
+    buzz:     '抢答器房间码',
     buzzHint: '点二维码打开控制台',
-    spinBtn:   '🎡 转盘随机选',
+    spinBtn:   '转盘随机选',
     spinTitle: '让转盘帮你选主题',
-    spinGo:    '转！',
+    spinGo:    '开转',
     spinNext:  '再转一次',
-    spinStart: '就这两个，开始！',
+    spinStart: '就这两个，开始',
     spinRedo:  '重转',
     close:     '关闭',
     change:   '换主题',
     next:     '下一张',
     result:   '看结果',
     again:    '再来一局',
-    endTitle: '散场啦 🍿',
+    endTitle: '散场啦',
     endSub:   n => '这一局的 ' + n + ' 部片子',
     released: '上映',
-    foot:     '🎬 有任何问题，可以找',
+    foot:     '有任何问题，可以找',
     stamp:    '已选',
     count:    n => n + ' 部',
     pickNone: n => '先选 ' + n + ' 个主题',
@@ -659,17 +675,21 @@ const I18N = {
     missing:  p => '找不到图片：' + p,
     q:        ['《', '》'],
     /* 抢答控制台 */
-    consoleTitle:   '🔔 抢答控制台',
+    consoleTitle:   '抢答控制台',
     roomLabel:      '房间码',
-    newRound:       '🔓 开始新一轮抢答',
-    locked:         '🔒 已锁定（解锁抢答）',
-    unlocked:       '🔒 锁定抢答',
+    newRound:       '开始新一轮',
+    unlockAct:      '开放抢答',
+    lockAct:        '锁定抢答',
+    stateLocked:    '已锁定',
+    stateOpen:      '抢答中',
     newRoom:        '换一个新房间',
-    buzzOrderTitle: '本轮抢答顺序',
-    buzzOrderEmpty: '还没人按 —— 手机扫码加入后，点抢答就会出现在这里',
+    buzzOrderTitle: '本轮抢答',
+    buzzOrderEmpty: '还没人抢答',
     boardTitle:     '排行榜',
-    boardEmpty:     '还没有玩家加入房间',
+    boardEmpty:     '扫码加入的玩家会出现在这里',
+    qrTapHint:      '点二维码放大',
     qrAria:         '打开抢答控制台',
+    qrZoomAria: '放大二维码', qrZoomHint: '手机扫码加入抢答', closeLbl: '关闭',
     statusConnecting: '连接中…',
     statusLive:       '已连接，可以扫码了',
     statusErr:        '还没配置好，看下面的提示',
@@ -681,23 +701,23 @@ const I18N = {
     start:    'Inizia la proiezione',
     hostPane: 'Schermo del gioco', hostHint: 'Scegli i temi · Guarda · Indovina',
     controlPane: 'Console del presentatore', controlHint: 'QR code · Ordine di risposta · Punteggi', openPlayer: 'Giocatori ↗',
-    buzz:     '🔔 Codice stanza buzzer',
+    buzz:     'Codice stanza buzzer',
     buzzHint: 'Tocca il QR per la console',
-    spinBtn:   '🎡 Scegli con la ruota',
+    spinBtn:   'Scegli con la ruota',
     spinTitle: 'Lascia scegliere alla ruota',
-    spinGo:    'Gira!',
+    spinGo:    'Gira',
     spinNext:  'Gira ancora',
-    spinStart: 'Questi due: si parte!',
+    spinStart: 'Questi due, si parte',
     spinRedo:  'Rigira',
     close:     'Chiudi',
     change:   'Cambia tema',
     next:     'Avanti',
     result:   'Vedi il risultato',
     again:    'Un’altra partita',
-    endTitle: 'Sipario! 🍿',
+    endTitle: 'Sipario',
     endSub:   n => 'I ' + n + ' film di questa partita',
     released: 'Uscita',
-    foot:     '🎬 Per qualsiasi domanda, scrivi a',
+    foot:     'Per qualsiasi domanda, scrivi a',
     stamp:    'Scelto',
     count:    n => n + ' film',
     pickNone: n => 'Scegli prima ' + n + ' temi',
@@ -708,17 +728,21 @@ const I18N = {
     loading:  'Caricamento…',
     missing:  p => 'Immagine non trovata: ' + p,
     q:        ['«', '»'],
-    consoleTitle:   '🔔 Console del buzzer',
+    consoleTitle:   'Console del buzzer',
     roomLabel:      'Codice stanza',
-    newRound:       '🔓 Nuovo turno di buzzer',
-    locked:         '🔒 Bloccato (sblocca)',
-    unlocked:       '🔒 Blocca il buzzer',
+    newRound:       'Nuovo turno',
+    unlockAct:      'Apri il buzzer',
+    lockAct:        'Blocca il buzzer',
+    stateLocked:    'Bloccato',
+    stateOpen:      'Aperto',
     newRoom:        'Nuova stanza',
-    buzzOrderTitle: 'Ordine di risposta di questo turno',
-    buzzOrderEmpty: 'Nessuno ha ancora premuto — appena qualcuno scansiona ed entra, apparirà qui',
+    buzzOrderTitle: 'Ordine di risposta',
+    buzzOrderEmpty: 'Nessuno ha ancora premuto',
     boardTitle:     'Classifica',
-    boardEmpty:     'Nessun giocatore ancora nella stanza',
+    boardEmpty:     'Chi entra con il QR appare qui',
+    qrTapHint:      'Tocca il QR per ingrandirlo',
     qrAria:         'Apri la console del buzzer',
+    qrZoomAria: 'Ingrandisci il QR code', qrZoomHint: 'Inquadra per partecipare', closeLbl: 'Chiudi',
     statusConnecting: 'Connessione…',
     statusLive:       'Connesso, pronto per lo scan',
     statusErr:        'Configurazione mancante, guarda sotto',
@@ -904,8 +928,10 @@ function applyLang() {
     el.dataset.stamp = t.stamp;
   });
   $('qrOpen').setAttribute('aria-label', t.qrAria);
+  $('qrOpen2').setAttribute('aria-label', t.qrZoomAria);
+  $('qrZoomClose').setAttribute('aria-label', t.closeLbl);
   $('qrOpen2').setAttribute('aria-label', t.qrAria);
-  $('lockBtn').textContent = buzz.locked ? t.locked : t.unlocked;
+  renderLock();
   renderConsole();
   syncPick();
   if (!$('play').hidden) {
@@ -1026,13 +1052,33 @@ function drawQr(container, text, size) {
   QRCode.toCanvas(canvas, text, { width: size, margin: 1, color: { dark: '#2E2453', light: '#ffffff' } }, () => {});
 }
 
+const LOCK_IC = '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
+const UNLOCK_IC = '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
+function renderLock() {                       // 按钮写"按下去会怎样"，旁边写"现在是什么状态"
+  const t = T();
+  $('lockTxt').textContent = buzz.locked ? t.unlockAct : t.lockAct;
+  $('lockIc').innerHTML = buzz.locked ? UNLOCK_IC : LOCK_IC;
+  $('lockState').textContent = buzz.locked ? t.stateLocked : t.stateOpen;
+  $('lockState').classList.toggle('open', !buzz.locked);
+}
+
+function openQrZoom() {
+  if (!buzz.code) return;
+  $('qrZoomCode').textContent = buzz.code;
+  $('qrZoomUrl').textContent = buzzUrl();
+  drawQr($('qrZoomQr'), buzzUrl(), 640);
+  $('qrZoom').hidden = false;
+  $('qrZoomClose').focus();
+}
+function closeQrZoom() { $('qrZoom').hidden = true; $('qrOpen2').focus(); }
+
 function renderConsole() {
   const t = T();
   renderQrStatus();
   $('consoleCode').textContent = buzz.code || '----';
   $('consoleUrl').textContent = buzz.code ? buzzUrl() : '';
   drawQr($('qrOpen2'), buzzUrl(), 108);
-  $('lockBtn').textContent = buzz.locked ? t.locked : t.unlocked;
+  renderLock();
 
   // 抢答顺序
   const order = Object.entries(buzz.buzzes || {})
@@ -1071,6 +1117,7 @@ function renderConsole() {
     bl.appendChild(li);
   });
   $('boardEmpty').hidden = players.length > 0;
+  if (!$('qrZoom').hidden && $('qrZoomCode').textContent !== buzz.code) openQrZoom();   // 换了房间就刷新放大的二维码
 }
 
 function openConsole() {
@@ -1097,7 +1144,7 @@ function drawWheel() {
     html += '<path d="M0 0L' + p1[0] + ' ' + p1[1] + 'A98 98 0 ' + (step > 180 ? 1 : 0) + ' 1 ' + p2[0] + ' ' + p2[1] +
             'Z" fill="' + t.color + '" stroke="#fff" stroke-width="2.5"/>' +
             '<text transform="rotate(' + ((i + .5) * step) + ') translate(0 -66)" text-anchor="middle" ' +
-            'dominant-baseline="central" font-size="24">' + t.emoji + '</text>';
+            'dominant-baseline="central" font-size="24"></text>';
   });
   html += '<circle r="98" fill="none" stroke="#2E2453" stroke-width="4"/>';
   $('wheel').innerHTML = html;
@@ -1124,7 +1171,7 @@ function renderSpin() {
     if (th) {
       li.className = 'got' + (i === spin.picks.length - 1 ? ' new' : '');
       li.style.setProperty('--paper', th.color);
-      li.textContent = th.emoji + ' ' + themeName(th);
+      li.textContent = themeName(th);
     } else {
       li.textContent = '?';
     }
@@ -1208,7 +1255,7 @@ function renderThemes() {
     li.style.setProperty('--paper', t.color);
     li.innerHTML =
       '<button type="button" class="tk" aria-pressed="false">' +
-      '<span class="emo">' + t.emoji + '</span>' +
+      '<span class="emo" aria-hidden="true"></span>' +
       '<span class="nm"></span>' +
       '<span class="ct"></span></button>';
     li.querySelector('button').addEventListener('click', () => toggleTheme(t.id));
@@ -1412,7 +1459,7 @@ function burst(color) {
 function fillReveal() {
   const it = state.round[state.idx];
   $('ticketWrap').style.setProperty('--paper', it.theme.color);
-  $('revFrom').textContent = it.theme.emoji + ' ' + themeName(it.theme);
+  $('revFrom').textContent = themeName(it.theme);
   $('revTitle').textContent = quoted(it);
   $('revYear').textContent = it.year;
   $('revNext').textContent = state.idx === state.round.length - 1 ? T().result : T().next;
@@ -1446,7 +1493,7 @@ function renderRecap() {
     li.style.setProperty('--paper', it.theme.color);
     const t = document.createElement('span');
     t.className = 't';
-    t.textContent = it.theme.emoji + ' ' + quoted(it);
+    t.textContent = quoted(it);
     const y = document.createElement('span');
     y.className = 'y';
     y.textContent = it.year;
@@ -1477,13 +1524,16 @@ $('spinAgain').addEventListener('click', resetSpin);
 $('spinClose').addEventListener('click', closeSpin);
 $('spinModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeSpin(); });
 $('qrOpen').addEventListener('click', openConsole);
-$('qrOpen2').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(buzzUrl()).catch(() => {}); });
+$('qrOpen2').addEventListener('click', openQrZoom);
+$('qrZoomClose').addEventListener('click', closeQrZoom);
+$('qrZoom').addEventListener('click', e => { if (e.target === e.currentTarget) closeQrZoom(); });
 $('newRoundBtn').addEventListener('click', newRound);
 $('lockBtn').addEventListener('click', toggleLock);
 $('newRoomBtn').addEventListener('click', newRoom);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('spinModal').hidden) closeSpin();
+  if (!$('qrZoom').hidden) closeQrZoom();
 });
 $('startBtn').addEventListener('click', startGame);
 $('nextBtn').addEventListener('click', reveal);
