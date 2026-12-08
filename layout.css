@@ -64,9 +64,6 @@ body.player-page h1 { margin-bottom:12px; font-size:40px; line-height:1.15; }
 body.player-page input { border-radius:12px; background:rgba(255,255,255,.9); font-size:18px; padding:16px; }
 body.player-page input:focus-visible { outline:2px solid #8f73bf; }
 body.player-page .btn { margin-top:24px; }
-body.player-page .buzzbtn { background:radial-gradient(circle at 35% 25%,#72d6a1,#299663 70%); }
-body.player-page .buzzbtn:disabled { background:#d6cde4; }
-body.player-page .buzzbtn.waitlock { background:radial-gradient(circle at 35% 25%,#ffda88,#eaaa37 70%); }
 @media (max-width:900px) {
  .split-layout { padding:16px; grid-template-columns:1fr; gap:16px; }
  .player-pane { position:static; }

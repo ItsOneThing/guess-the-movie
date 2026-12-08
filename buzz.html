@@ -17,6 +17,7 @@
     --go: #38C172;
     --go-deep: #279C5A;
     --wait: #FFB020;
+    --curtain: #E8607B;
     --display: "ZCOOL KuaiLe", "YouYuan", "幼圆", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     --body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   }
@@ -31,9 +32,6 @@
     margin: 0; min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column;
     background-color: var(--milk);
-    background-image:
-      radial-gradient(60% 38% at 0% 0%, rgba(255, 143, 163, .25), transparent 70%),
-      radial-gradient(50% 36% at 100% 6%, rgba(120, 190, 255, .28), transparent 70%);
     color: var(--ink); font-family: var(--body); line-height: 1.6;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -44,52 +42,76 @@
   html[lang="it"] h1 { font-weight: 600; }
   .sub { margin: 0 0 26px; color: var(--dim); font-size: 15px; }
 
-  .lang { position: absolute; top: 16px; right: 16px; display: inline-flex; gap: 2px; padding: 4px; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; box-shadow: 0 3px 0 rgba(46,36,83,.12); }
+  .lang { position: absolute; top: 16px; right: 16px; display: inline-flex; gap: 2px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
   .lang button { font: inherit; font-size: 13px; font-weight: 500; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--dim); cursor: pointer; }
   .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
   label { display: block; font-size: 14px; color: var(--dim); margin: 16px 0 6px; }
   input {
     width: 100%; font: inherit; font-size: 20px; padding: 14px 16px;
-    border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
   }
   input:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
   #roomInput { text-transform: uppercase; letter-spacing: .08em; font-family: var(--display); }
 
   .btn {
-    font: inherit; font-size: 18px; font-weight: 700; letter-spacing: .04em;
-    padding: 15px 20px; border: 0; border-radius: 999px; margin-top: 22px;
+    font: inherit; font-size: 18px; font-weight: 600;
+    padding: 16px 20px; border: 0; border-radius: 12px; margin-top: 24px;
     background: var(--ink); color: #fff; cursor: pointer; width: 100%;
-    box-shadow: 0 5px 0 var(--ink-deep), 0 14px 22px rgba(46, 36, 83, .22);
-    transition: transform .12s, box-shadow .12s, opacity .2s;
+    box-shadow: 0 4px 0 var(--ink-deep);
+    transition: transform .12s cubic-bezier(.2, .8, .2, 1), box-shadow .12s cubic-bezier(.2, .8, .2, 1), opacity .2s;
   }
-  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink-deep); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink-deep); }
   .btn:disabled { opacity: .4; cursor: not-allowed; }
-  .err { margin-top: 14px; color: #C0396B; font-size: 14px; min-height: 1.4em; }
+  .err { margin-top: 16px; color: #B03A55; font-size: 14px; min-height: 1.4em; }
 
   /* ---------- 抢答画面 ---------- */
-  .arena { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
-  .hello { font-size: 15px; color: var(--dim); }
-  .hello b { color: var(--ink); }
-  .score-pill { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 18px; background: #fff; border-radius: 999px; border: 1.5px solid var(--line); }
-  .score-pill .n { font-family: var(--display); font-size: 22px; }
+  .arena { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; text-align: center; }
 
+  /* 名字 + 分数：一张小入场券 */
+  .me-ticket {
+    display: flex; align-items: stretch; width: min(100%, 300px);
+    background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; text-align: left;
+    -webkit-mask: radial-gradient(circle 7px at calc(100% - 92px) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle 7px at calc(100% - 92px) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 7px at calc(100% - 92px) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle 7px at calc(100% - 92px) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  }
+  .mt-main { flex: 1; min-width: 0; padding: 12px 16px; }
+  .mt-stub { width: 92px; flex: none; padding: 12px 8px; border-left: 1.5px dashed rgba(46, 36, 83, .24); text-align: center; }
+  .mt-l { display: block; font-size: 12px; color: var(--dim); }
+  .mt-main b { display: block; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mt-stub .n { display: block; font-family: var(--display); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  /* 抢答按钮：一个实体的大按钮，白色外圈 + 幕布红按钮面 */
+  .buzz-rim {
+    padding: 16px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 1px 0 rgba(46, 36, 83, .06), 0 16px 32px rgba(46, 36, 83, .10);
+  }
   .buzzbtn {
-    width: min(78vw, 280px); aspect-ratio: 1; border-radius: 50%; border: 0;
-    font: inherit; font-family: var(--display); font-size: 34px; color: #fff;
-    background: radial-gradient(circle at 35% 30%, #ff8fa3, var(--go) 55%);
-    box-shadow: 0 10px 0 var(--go-deep), 0 22px 40px rgba(56, 193, 114, .35);
-    cursor: pointer; transition: transform .1s, box-shadow .1s, opacity .2s, background .2s;
+    display: grid; place-items: center;
+    width: min(64vw, 248px); aspect-ratio: 1; border-radius: 50%; border: 0;
+    font: inherit; font-family: var(--display); font-size: 36px; line-height: 1; color: #fff;
+    background: radial-gradient(circle at 50% 32%, #EF7A93, #E8607B 46%, #D5526E);
+    box-shadow: 0 8px 0 #B8435C, inset 0 -8px 16px rgba(0, 0, 0, .10);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform .1s cubic-bezier(.2, .8, .2, 1), box-shadow .1s cubic-bezier(.2, .8, .2, 1), background-color .2s;
   }
-  .buzzbtn:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--go-deep); }
+  .buzzbtn:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 2px 0 #B8435C, inset 0 -4px 12px rgba(0, 0, 0, .10); }
   .buzzbtn:disabled {
-    cursor: not-allowed; background: #C9C2E6;
-    box-shadow: 0 10px 0 #A79FCB; opacity: .8;
+    cursor: not-allowed; color: rgba(46, 36, 83, .40);
+    background: radial-gradient(circle at 50% 32%, #ECE8F1, #E1DCE8 46%, #D7D1E0);
+    box-shadow: 0 8px 0 #C3BBCF, inset 0 -8px 16px rgba(0, 0, 0, .04);
   }
-  .buzzbtn.waitlock { background: radial-gradient(circle at 35% 30%, #FFD37A, var(--wait) 55%); box-shadow: 0 10px 0 #C98A12, 0 22px 40px rgba(255,176,32,.3); }
+  /* 按过了：按钮停在陷下去的位置，显示名次 */
+  .buzzbtn.waitlock {
+    color: #fff; font-size: 96px;
+    background: radial-gradient(circle at 50% 32%, #4A3D72, var(--ink) 46%, #281E3D);
+    transform: translateY(6px); box-shadow: 0 2px 0 #1B1436, inset 0 -4px 12px rgba(0, 0, 0, .20);
+  }
 
-  .rank-msg { font-size: 17px; min-height: 1.6em; }
-  .rank-msg .big { font-family: var(--display); font-size: 40px; display: block; }
+  .rank-msg { margin: 0; font-size: 17px; min-height: 1.6em; color: var(--dim); }
+  .rank-msg.strong { color: var(--ink); font-weight: 600; }
 
   .foot { flex-shrink: 0; padding: 4px 20px 24px; text-align: center; color: var(--dim); font-size: 13px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -119,9 +141,11 @@
 
   <!-- 抢答画面 -->
   <section id="arenaScreen" class="arena" hidden>
-    <p class="hello"><span data-i18n="playingAs"></span> <b id="meName"></b></p>
-    <div class="score-pill"><span data-i18n="scoreLabel"></span><span class="n" id="meScore">0</span></div>
-    <button class="buzzbtn" id="buzzBtn" data-i18n="buzzGo"></button>
+    <div class="me-ticket">
+      <div class="mt-main"><span class="mt-l" data-i18n="playingAs"></span><b id="meName"></b></div>
+      <div class="mt-stub"><span class="mt-l" data-i18n="scoreLabel"></span><span class="n" id="meScore">0</span></div>
+    </div>
+    <div class="buzz-rim"><button class="buzzbtn" id="buzzBtn"></button></div>
     <p class="rank-msg" id="rankMsg" aria-live="polite"></p>
   </section>
 
@@ -149,23 +173,25 @@ const FIREBASE_CONFIG = {
 
 const I18N = {
   zh: {
-    title: '🔔 抢答器', intro: '输入主持人给的房间码和你的名字，加入这一局。',
+    title: '抢答器', intro: '输入主持人给的房间码和你的名字，加入这一局。',
     roomLabel: '房间码', nameLabel: '你的名字', joinBtn: '加入',
     errRoom: '房间码是 4 位字母数字', errName: '请输入名字',
     errNotFound: '找不到这个房间，检查一下房间码，或者让主持人重新打开控制台', errConfig: '还没配置好抢答功能，请联系主持人',
-    playingAs: '正在游戏：', scoreLabel: '当前分数 ', buzzGo: '抢答！',
-    waitOpen: '等待主持人开始新一轮…', locked: '本轮已锁定，等待下一轮',
-    yourRank: n => n === 1 ? '你是第一个！🎉' : '你是第 ' + n + ' 个',
+    playingAs: '玩家', scoreLabel: '分数', buzzGo: '抢答',
+    waitOpen: '等主持人开始新一轮', open: '可以抢答了',
+    yourRank: n => n === 1 ? '你第一个抢到' : '你是第 ' + n + ' 个',
+    rankAria: n => '已抢答，第 ' + n + ' 名',
     connecting: '连接中…', connected: '已连接',
   },
   it: {
-    title: '🔔 Buzzer', intro: 'Inserisci il codice stanza dato dal presentatore e il tuo nome.',
+    title: 'Buzzer', intro: 'Inserisci il codice stanza dato dal presentatore e il tuo nome.',
     roomLabel: 'Codice stanza', nameLabel: 'Il tuo nome', joinBtn: 'Entra',
     errRoom: 'Il codice ha 4 caratteri', errName: 'Scrivi il tuo nome',
     errNotFound: 'Stanza non trovata: controlla il codice o chiedi al presentatore di riaprire la console', errConfig: 'Buzzer non configurato, chiedi al presentatore',
-    playingAs: 'Stai giocando come:', scoreLabel: 'Punteggio ', buzzGo: 'Premi!',
-    waitOpen: 'In attesa che il presentatore apra un nuovo turno…', locked: 'Turno bloccato, attendi il prossimo',
-    yourRank: n => n === 1 ? 'Sei il primo! 🎉' : 'Sei il numero ' + n,
+    playingAs: 'Giocatore', scoreLabel: 'Punti', buzzGo: 'Premi',
+    waitOpen: 'Aspetta il prossimo turno', open: 'Puoi premere',
+    yourRank: n => n === 1 ? 'Sei stato il primo' : 'Sei il numero ' + n,
+    rankAria: n => 'Hai premuto, posizione ' + n,
     connecting: 'Connessione…', connected: 'Connesso',
   },
 };
@@ -288,15 +314,20 @@ function renderArena() {
   const btn = $('buzzBtn');
   const msg = $('rankMsg');
   btn.classList.remove('waitlock');
-  if (me.locked && !me.buzzed) {
+  btn.removeAttribute('aria-label');
+  msg.classList.remove('strong');
+  if (me.buzzed) {
+    btn.disabled = true; btn.classList.add('waitlock');
+    btn.textContent = me.rank || '';
+    if (me.rank) btn.setAttribute('aria-label', t.rankAria(me.rank));
+    msg.textContent = me.rank ? t.yourRank(me.rank) : '';
+    msg.classList.add('strong');
+  } else if (me.locked) {
     btn.disabled = true; btn.textContent = t.buzzGo;
-    msg.innerHTML = t.waitOpen;
-  } else if (me.buzzed) {
-    btn.disabled = true; btn.classList.add('waitlock'); btn.textContent = t.buzzGo;
-    msg.innerHTML = me.rank ? ('<span class="big">' + (me.rank === 1 ? '🥇' : me.rank === 2 ? '🥈' : me.rank === 3 ? '🥉' : '#' + me.rank) + '</span>' + t.yourRank(me.rank)) : '';
+    msg.textContent = t.waitOpen;
   } else {
     btn.disabled = false; btn.textContent = t.buzzGo;
-    msg.textContent = t.locked;
+    msg.textContent = t.open;
   }
 }
 
